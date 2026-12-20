@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Twoje urządzenie – Vako24</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+*{box-sizing:border-box}
+body{display:flex;flex-direction:column;min-height:100vh;margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#0F1B2D;background:#F5F7FA;-webkit-text-size-adjust:100%}
+a{color:#B4460F}
+h1,h2{font-family:'Space Grotesk',Inter,sans-serif;margin:0}
+a:focus-visible,button:focus-visible{outline:3px solid #2E7DD7;outline-offset:3px}
+[hidden]{display:none!important}
+header{background:#fff;border-bottom:1px solid #E3E8EF}
+header>div{max-width:560px;margin:0 auto;padding:14px 18px}
+header img{display:block;height:32px;width:auto}
+.pasek{height:10px;background:repeating-linear-gradient(-45deg,#F5C400 0 14px,#1B1B1B 14px 28px)}
+main{flex:1;width:100%;max-width:560px;margin:0 auto;padding:22px 16px 28px}
+.karta{background:#fff;border:1px solid #E3E8EF;border-radius:18px;padding:20px 18px;margin-bottom:14px}
+.etykieta{margin:0 0 6px;font-size:13px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:#B4460F}
+h1{font-size:28px;line-height:1.15}
+.model{margin:6px 0 0;font-size:18px;line-height:1.35;color:#24324A}
+dl{margin:16px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:16px}
+dt{color:#5B6A80}
+dd{margin:0;font-weight:600;text-align:right}
+.termin{border-radius:14px;padding:16px 18px;margin-top:16px;background:#EEF4FB;border:1px solid #C9DBF0}
+.termin p{margin:0}
+.termin .t1{font-size:14px;font-weight:600;color:#44536A}
+.termin .t2{font-family:'Space Grotesk',Inter,sans-serif;font-size:30px;font-weight:700;line-height:1.2;margin-top:2px}
+.termin.po{background:#FFF1E4;border-color:#E07A2E}
+.termin.po .t1{color:#9A3D0A}
+.termin.po .t3{margin-top:4px;font-size:15px;font-weight:700;color:#9A3D0A}
+.firma{font-size:22px;font-weight:700;line-height:1.25;margin:0}
+.kontakt{margin:6px 0 0;font-size:16px;color:#44536A;word-break:break-word}
+.kontakt span{display:block}
+.przyciski{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 14px;border-radius:12px;font:600 16px/1.2 Inter,system-ui,sans-serif;text-decoration:none;text-align:center;cursor:pointer;border:1px solid #C4CDD8;background:#fff;color:#0F1B2D}
+.btn.glowny{grid-column:1/-1;background:#B4460F;border-color:#B4460F;color:#fff;font-size:17px;min-height:56px}
+.btn.szeroki{grid-column:1/-1}
+.btn svg{width:20px;height:20px;flex:none}
+.stopka{margin:18px 4px 0;font-size:13px;line-height:1.55;color:#5B6A80}
+.blad{text-align:center;padding:36px 20px}
+.blad h1{font-size:26px}
+.blad p{margin:12px 0 0;font-size:16px;line-height:1.5;color:#44536A}
+footer{background:#0F1B2D;color:#A9B6C7;font-size:13px}
+footer>div{max-width:560px;margin:0 auto;padding:18px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+footer a{color:#D6DEE8}
+</style>
+</head>
+<body>
+<header><div><a href="/"><img src="/img/vako24-logo.svg" alt="Vako24" width="143" height="32"></a></div></header>
+<div class="pasek" aria-hidden="true"></div>
+
+<main>
+<div id="widok" hidden>
+  <section class="karta" id="urzadzenie" hidden>
+    <p class="etykieta">Twoje urządzenie</p>
+    <h1 id="typ"></h1>
+    <p class="model" id="model"></p>
+    <dl id="dane"></dl>
+    <div class="termin" id="termin" hidden>
+      <p class="t1">Następny przegląd</p>
+      <p class="t2" id="nastepny"></p>
+      <p class="t3" id="poTerminie" hidden>Przegląd po terminie – zamów przegląd</p>
+    </div>
+  </section>
+
+  <section class="karta" id="instalator" hidden>
+    <p class="etykieta" id="instalatorEt">Serwis</p>
+    <p class="firma" id="firma"></p>
+    <p class="kontakt" id="kontakt"></p>
+    <div class="przyciski" id="przyciski"></div>
+  </section>
+
+  <p class="stopka" id="stopka">Dane pochodzą z naklejki na urządzeniu. Strona niczego nie zapisuje i niczego nie wysyła.</p>
+</div>
+
+<section class="karta blad" id="zly" hidden>
+  <h1>Nie można odczytać naklejki</h1>
+  <p>Ten link jest niepełny albo uszkodzony. Zeskanuj kod QR z naklejki jeszcze raz.</p>
+  <p><a href="https://vako24.com/">Przejdź do vako24.com</a></p>
+</section>
+<noscript><section class="karta blad"><h1>Włącz JavaScript</h1><p>Dane urządzenia są zapisane w linku i odczytuje je ta strona w telefonie.</p><p><a href="https://vako24.com/">vako24.com</a></p></section></noscript>
+</main>
+
+<div class="pasek" aria-hidden="true"></div>
+<footer><div><span>Strona przygotowana w aplikacji Vako24 Service</span><a href="/polityka-prywatnosci.html">Polityka prywatności</a></div></footer>
+
+<script>
+'use strict';
+/* Link z naklejki – format 1 (zgodny z aplikacja-android/src/qrlink.js):
+   https://vako24.com/s#1~KOD~typ~model~moc~montaż~ostatni~następny~firma~telefon~email~www
+   Dane tylko z location.hash – przeglądarka nie wysyła fragmentu do serwera. Bez ciasteczek, bez statystyk. */
+var KEYS = ['ver', 'code', 'typ', 'model', 'moc', 'montaz', 'ostatni', 'next', 'firma', 'tel', 'email', 'www'];
+var TYPY = {
+  'pompa-ciepla': 'Pompa ciepła', 'klimatyzator': 'Klimatyzator', 'uklad-chlodniczy': 'Układ chłodniczy',
+  'kociol-gazowy': 'Kocioł gazowy', 'przewod-kominowy': 'Przewód kominowy', 'rekuperator': 'Rekuperator',
+  'przepompownia': 'Przepompownia / oczyszczalnia', 'inne': 'Urządzenie'
+};
+var ICON = {
+  sms: '<path d="M4 4h16v12H7l-3 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+  tel: '<path d="M6.6 3h3l1.5 4.5-2 1.3a12 12 0 0 0 6.1 6.1l1.3-2 4.5 1.5v3a2 2 0 0 1-2 2A17 17 0 0 1 4.6 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3.5 6 8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="2"/>',
+  www: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="2"/>',
+  vcf: '<circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="2"/>',
+  ics: '<rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2"/>'
+};
+
+function decField(s) {
+  s = String(s || '');
+  try { return decodeURIComponent(s.replace(/_/g, ' ')).trim(); } catch (e) { return s.replace(/_/g, ' ').trim(); }
+}
+function parse(hash) {
+  var raw = String(hash || '').replace(/^#/, '');
+  if (!raw) return null;
+  var p = raw.split('~'), x = {};
+  KEYS.forEach(function (k, i) { x[k] = decField(p[i]); });
+  if (x.ver !== '1' || !x.code) return null;
+  return x;
+}
+/* RRMM → {y, m} albo null */
+function ym(s) {
+  var m = /^(\d{2})(\d{2})$/.exec(s || '');
+  if (!m || +m[2] < 1 || +m[2] > 12) return null;
+  return { y: 2000 + +m[1], m: +m[2] };
+}
+function ymText(d) { return d ? (d.m < 10 ? '0' : '') + d.m + '.' + d.y : ''; }
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function telClean(s) { var t = String(s || '').replace(/[^\d+]/g, ''); return /^\+?\d{6,15}$/.test(t) ? t : ''; }
+function telText(t) {
+  var m = /^(\+48)?(\d{3})(\d{3})(\d{3})$/.exec(t);
+  return m ? (m[1] ? m[1] + ' ' : '') + m[2] + ' ' + m[3] + ' ' + m[4] : t;
+}
+function emailClean(s) { return /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(s || '') ? s : ''; }
+function wwwClean(s) {
+  s = String(s || '').replace(/^https?:\/\//i, '').replace(/\/$/, '');
+  return /^[a-z0-9.-]+\.[a-z]{2,}(\/[^\s"<>]*)?$/i.test(s) ? s : '';
+}
+function typName(k) {
+  if (!k) return '';
+  if (TYPY[k]) return TYPY[k];
+  var s = k.replace(/-/g, ' ');
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+function el(tag, attrs, text) {
+  var e = document.createElement(tag);
+  for (var a in attrs) e.setAttribute(a, attrs[a]);
+  if (text != null) e.textContent = text;
+  return e;
+}
+function button(cls, icon, label, href, onclick) {
+  var b = el(href ? 'a' : 'button', href ? { href: href, 'class': 'btn ' + cls } : { type: 'button', 'class': 'btn ' + cls });
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[icon] + '</svg>';
+  b.appendChild(document.createTextNode(label));
+  if (onclick) b.addEventListener('click', onclick);
+  return b;
+}
+function download(name, type, text) {
+  var url = URL.createObjectURL(new Blob([text], { type: type }));
+  var a = el('a', { href: url, download: name });
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 30000);
+}
+/* tekst do vCard / iCalendar */
+function esc(s) { return String(s).replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/([,;])/g, '\\$1'); }
+function fileName(s) { return (String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/Ł/g, 'L').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'kontakt'); }
+
+function render() {
+  var x = parse(location.hash);
+  var widok = document.getElementById('widok'), zly = document.getElementById('zly');
+  var tel = x ? telClean(x.tel) : '', email = x ? emailClean(x.email) : '', www = x ? wwwClean(x.www) : '';
+  var pusta = x && /^INS-/i.test(x.code);
+  var dev = x && !pusta && !!(x.typ || x.model || x.moc || x.montaz || x.ostatni || x.next);
+  var firma = x ? x.firma : '';
+  if (!x || (!dev && !firma && !tel && !email && !www)) { widok.hidden = true; zly.hidden = false; document.title = 'Nie można odczytać naklejki – Vako24'; return; }
+  zly.hidden = true; widok.hidden = false;
+
+  var montaz = dev && ym(x.montaz), ostatni = dev && ym(x.ostatni), next = dev && ym(x.next);
+  var now = new Date(), po = !!next && (now.getFullYear() * 12 + now.getMonth()) > (next.y * 12 + next.m - 1);
+  var opis = [x.model, x.moc ? x.moc + ' kW' : ''].filter(Boolean).join(', ');
+
+  /* urządzenie */
+  document.getElementById('urzadzenie').hidden = !dev;
+  if (dev) {
+    var typ = typName(x.typ);
+    document.getElementById('typ').textContent = typ || x.model || 'Urządzenie';
+    document.getElementById('model').textContent = typ ? x.model : '';
+    document.getElementById('model').hidden = !(typ && x.model);
+    var dl = document.getElementById('dane'); dl.textContent = '';
+    [['Moc', x.moc ? x.moc + ' kW' : ''], ['Montaż', ymText(montaz)], ['Ostatni przegląd', ymText(ostatni)], ['Nr urządzenia', x.code]]
+      .forEach(function (r) { if (r[1]) { dl.appendChild(el('dt', {}, r[0])); dl.appendChild(el('dd', {}, r[1])); } });
+    document.getElementById('termin').hidden = !next;
+    document.getElementById('termin').classList.toggle('po', po);
+    document.getElementById('nastepny').textContent = ymText(next);
+    document.getElementById('poTerminie').hidden = !po;
+    document.title = (typ || x.model || 'Urządzenie') + ' – Vako24';
+  } else document.title = (firma || 'Serwis') + ' – Vako24';
+
+  /* instalator */
+  var inst = document.getElementById('instalator');
+  inst.hidden = false;
+  document.getElementById('instalatorEt').textContent = dev ? 'Serwis urządzenia' : 'Serwis';
+  document.getElementById('firma').textContent = firma;
+  document.getElementById('firma').hidden = !firma;
+  var k = document.getElementById('kontakt'); k.textContent = '';
+  if (tel) k.appendChild(el('span', {}, telText(tel)));
+  if (email) k.appendChild(el('span', {}, email));
+  if (www) k.appendChild(el('span', {}, www));
+  if (pusta) k.appendChild(el('span', {}, 'Naklejka ' + x.code));
+  k.hidden = !k.childNodes.length;
+
+  var tresc = 'Dzień dobry, proszę o przegląd: ' + [opis, (dev ? 'nr ' : 'naklejka ') + x.code, ostatni ? 'ostatni przegląd ' + ymText(ostatni) : ''].filter(Boolean).join(', ') + '.';
+  var bt = document.getElementById('przyciski'); bt.textContent = '';
+  if (tel) {
+    var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    bt.appendChild(button('glowny', 'sms', 'Zamów przegląd', 'sms:' + tel + (ios ? '&' : '?') + 'body=' + encodeURIComponent(tresc)));
+    bt.appendChild(button('', 'tel', 'Zadzwoń', 'tel:' + tel));
+  }
+  if (email) bt.appendChild(button('', 'mail', 'E-mail', 'mailto:' + email + '?subject=' + encodeURIComponent('Przegląd – ' + (opis || 'naklejka') + ' (' + x.code + ')') + '&body=' + encodeURIComponent(tresc)));
+  if (www) { var w = button('', 'www', 'Strona www', 'https://' + www); w.setAttribute('rel', 'noopener noreferrer'); w.setAttribute('target', '_blank'); bt.appendChild(w); }
+  if (firma && (tel || email || www)) bt.appendChild(button('', 'vcf', 'Zapisz kontakt', null, function () {
+    var v = ['BEGIN:VCARD', 'VERSION:3.0', 'FN:' + esc(firma), 'ORG:' + esc(firma)];
+    if (tel) v.push('TEL;TYPE=WORK,VOICE:' + tel);
+    if (email) v.push('EMAIL;TYPE=WORK:' + email);
+    if (www) v.push('URL:https://' + www);
+    if (dev) v.push('NOTE:' + esc('Serwis urządzenia: ' + [opis, 'nr ' + x.code].filter(Boolean).join(', ')));
+    v.push('END:VCARD');
+    download(fileName(firma) + '.vcf', 'text/vcard;charset=utf-8', v.join('\r\n') + '\r\n');
+  }));
+  if (next && !po) bt.appendChild(button('szeroki', 'ics', 'Przypomnij mi o przeglądzie', null, function () {
+    var d1 = next.y + pad(next.m) + '01', d2 = new Date(next.y, next.m - 1, 2), dt = new Date();
+    var stamp = dt.getUTCFullYear() + pad(dt.getUTCMonth() + 1) + pad(dt.getUTCDate()) + 'T' + pad(dt.getUTCHours()) + pad(dt.getUTCMinutes()) + pad(dt.getUTCSeconds()) + 'Z';
+    var opisK = ['Termin przeglądu wg naklejki: ' + ymText(next) + '.', opis ? 'Urządzenie: ' + opis + ', nr ' + x.code + '.' : 'Nr ' + x.code + '.',
+      firma || tel ? 'Serwis: ' + [firma, tel ? telText(tel) : ''].filter(Boolean).join(', ') + '.' : ''].filter(Boolean).join('\n');
+    var c = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Vako24//Naklejka//PL', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+      'UID:' + fileName(x.code) + '-' + d1 + '@vako24.com', 'DTSTAMP:' + stamp,
+      'DTSTART;VALUE=DATE:' + d1, 'DTEND;VALUE=DATE:' + d2.getFullYear() + pad(d2.getMonth() + 1) + pad(d2.getDate()),
+      'SUMMARY:' + esc('Przegląd: ' + (x.model || typName(x.typ) || 'urządzenie')), 'DESCRIPTION:' + esc(opisK),
+      'TRANSP:TRANSPARENT', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc('Przegląd: ' + (x.model || 'urządzenie')), 'TRIGGER:PT9H', 'END:VALARM',
+      'END:VEVENT', 'END:VCALENDAR'];
+    download('przeglad-' + fileName(x.code) + '.ics', 'text/calendar;charset=utf-8', c.join('\r\n') + '\r\n');
+  }));
+  bt.hidden = !bt.childNodes.length;
+}
+render();
+window.addEventListener('hashchange', render);
+</script>
+</body>
+</html>
