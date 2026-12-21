@@ -36,13 +36,14 @@ dd{margin:0;font-weight:600;text-align:right}
 .termin .t2{font-family:'Space Grotesk',Inter,sans-serif;font-size:30px;font-weight:700;line-height:1.2;margin-top:2px}
 .termin.po{background:#FFF1E4;border-color:#E07A2E}
 .termin.po .t1{color:#9A3D0A}
-.termin.po .t3{margin-top:4px;font-size:15px;font-weight:700;color:#9A3D0A}
+.termin.po .t3{margin-top:6px;font-size:15px;font-weight:600;line-height:1.45;color:#9A3D0A}
 .firma{font-size:22px;font-weight:700;line-height:1.25;margin:0}
 .kontakt{margin:6px 0 0;font-size:16px;color:#44536A;word-break:break-word}
 .kontakt span{display:block}
 .przyciski{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 14px;border-radius:12px;font:600 16px/1.2 Inter,system-ui,sans-serif;text-decoration:none;text-align:center;cursor:pointer;border:1px solid #C4CDD8;background:#fff;color:#0F1B2D}
 .btn.glowny{grid-column:1/-1;background:#B4460F;border-color:#B4460F;color:#fff;font-size:17px;min-height:56px}
+.btn:not(.glowny):not(.szeroki){white-space:nowrap}
 .btn.szeroki{grid-column:1/-1}
 .btn svg{width:20px;height:20px;flex:none}
 .stopka{margin:18px 4px 0;font-size:13px;line-height:1.55;color:#5B6A80}
@@ -68,7 +69,7 @@ footer a{color:#D6DEE8}
     <div class="termin" id="termin" hidden>
       <p class="t1">Następny przegląd</p>
       <p class="t2" id="nastepny"></p>
-      <p class="t3" id="poTerminie" hidden>Przegląd po terminie – zamów przegląd</p>
+      <p class="t3" id="poTerminie" hidden>Termin z naklejki minął. Jeśli przegląd był już wykonany, dane na naklejce mogą być nieaktualne – zapytaj serwis.</p>
     </div>
   </section>
 
@@ -224,8 +225,8 @@ function render() {
     bt.appendChild(button('', 'tel', 'Zadzwoń', 'tel:' + tel));
   }
   if (email) bt.appendChild(button('', 'mail', 'E-mail', 'mailto:' + email + '?subject=' + encodeURIComponent('Przegląd – ' + (opis || 'naklejka') + ' (' + x.code + ')') + '&body=' + encodeURIComponent(tresc)));
-  if (www) { var w = button('', 'www', 'Strona www', 'https://' + www); w.setAttribute('rel', 'noopener noreferrer'); w.setAttribute('target', '_blank'); bt.appendChild(w); }
-  if (firma && (tel || email || www)) bt.appendChild(button('', 'vcf', 'Zapisz kontakt', null, function () {
+  if (www) { var w = button('', 'www', 'Strona', 'https://' + www); w.setAttribute('rel', 'noopener noreferrer'); w.setAttribute('target', '_blank'); bt.appendChild(w); }
+  if (firma && (tel || email || www)) bt.appendChild(button('', 'vcf', 'Kontakt', null, function () {
     var v = ['BEGIN:VCARD', 'VERSION:3.0', 'FN:' + esc(firma), 'ORG:' + esc(firma)];
     if (tel) v.push('TEL;TYPE=WORK,VOICE:' + tel);
     if (email) v.push('EMAIL;TYPE=WORK:' + email);
