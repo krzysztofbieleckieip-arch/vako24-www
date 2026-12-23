@@ -1,0 +1,758 @@
+[
+  {
+    "kategoria": "Urządzenia",
+    "pl": "klimatyzacja",
+    "en": "air conditioning",
+    "uk": "кондиціонування",
+    "de": "Klimatisierung",
+    "be": "кандыцыянаванне",
+    "ru": "кондиционирование"
+  },
+  {
+    "kategoria": "Urządzenia",
+    "pl": "klimatyzator",
+    "en": "air conditioner",
+    "uk": "кондиціонер",
+    "de": "Klimagerät",
+    "be": "кандыцыянер",
+    "ru": "кондиционер"
+  },
+  {
+    "kategoria": "Urządzenia",
+    "pl": "pompa ciepła",
+    "en": "heat pump",
+    "uk": "тепловий насос",
+    "de": "Wärmepumpe",
+    "be": "цеплавая помпа",
+    "ru": "тепловой насос"
+  },
+  {
+    "kategoria": "Urządzenia",
+    "pl": "jednostka wewnętrzna",
+    "en": "indoor unit",
+    "uk": "внутрішній блок",
+    "de": "Innengerät",
+    "be": "унутраны блок",
+    "ru": "внутренний блок"
+  },
+  {
+    "kategoria": "Urządzenia",
+    "pl": "jednostka zewnętrzna",
+    "en": "outdoor unit",
+    "uk": "зовнішній блок",
+    "de": "Außengerät",
+    "be": "вонкавы блок",
+    "ru": "наружный блок"
+  },
+  {
+    "kategoria": "Urządzenia",
+    "pl": "agregat",
+    "en": "condensing unit / outdoor unit",
+    "uk": "агрегат",
+    "de": "Aggregat",
+    "be": "агрэгат",
+    "ru": "агрегат"
+  },
+  {
+    "kategoria": "Urządzenia",
+    "pl": "agregat skraplający",
+    "en": "condensing unit",
+    "uk": "компресорно-конденсаторний агрегат",
+    "de": "Verflüssigungssatz",
+    "be": "кампрэсарна-кандэнсатарны агрэгат",
+    "ru": "компрессорно-конденсаторный агрегат"
+  },
+  {
+    "kategoria": "Urządzenia",
+    "pl": "centrala chłodnicza",
+    "en": "compressor rack",
+    "uk": "холодильна централь",
+    "de": "Verbundanlage",
+    "be": "халадзільная цэнтраль",
+    "ru": "холодильная централь"
+  },
+  {
+    "kategoria": "Urządzenia",
+    "pl": "split",
+    "en": "split system",
+    "uk": "спліт-система",
+    "de": "Splitgerät",
+    "be": "спліт-сістэма",
+    "ru": "сплит-система"
+  },
+  {
+    "kategoria": "Urządzenia",
+    "pl": "multisplit",
+    "en": "multi-split system",
+    "uk": "мультиспліт-система",
+    "de": "Multisplit-Anlage",
+    "be": "мультыспліт-сістэма",
+    "ru": "мультисплит-система"
+  },
+  {
+    "kategoria": "Urządzenia",
+    "pl": "VRF",
+    "en": "VRF system",
+    "uk": "VRF-система",
+    "de": "VRF-Anlage",
+    "be": "VRF-сістэма",
+    "ru": "VRF-система"
+  },
+  {
+    "kategoria": "Urządzenia",
+    "pl": "monoblok",
+    "en": "monobloc unit",
+    "uk": "моноблок",
+    "de": "Monoblockgerät",
+    "be": "манаблок",
+    "ru": "моноблок"
+  },
+  {
+    "kategoria": "Urządzenia",
+    "pl": "klimatyzator przenośny",
+    "en": "portable air conditioner",
+    "uk": "мобільний кондиціонер",
+    "de": "mobiles Klimagerät",
+    "be": "мабільны кандыцыянер",
+    "ru": "мобильный кондиционер"
+  },
+  {
+    "kategoria": "Urządzenia",
+    "pl": "komora chłodnicza",
+    "en": "cold room",
+    "uk": "холодильна камера",
+    "de": "Kühlraum",
+    "be": "халадзільная камера",
+    "ru": "холодильная камера"
+  },
+  {
+    "kategoria": "Urządzenia",
+    "pl": "lada chłodnicza",
+    "en": "refrigerated display case",
+    "uk": "холодильна вітрина",
+    "de": "Kühltheke",
+    "be": "халадзільная вітрына",
+    "ru": "холодильная витрина"
+  },
+  {
+    "kategoria": "Urządzenia",
+    "pl": "wentylacja",
+    "en": "ventilation",
+    "uk": "вентиляція",
+    "de": "Lüftung",
+    "be": "вентыляцыя",
+    "ru": "вентиляция"
+  },
+  {
+    "kategoria": "Części i materiały",
+    "pl": "sprężarka",
+    "en": "compressor",
+    "uk": "компресор",
+    "de": "Verdichter",
+    "be": "кампрэсар",
+    "ru": "компрессор"
+  },
+  {
+    "kategoria": "Części i materiały",
+    "pl": "skraplacz",
+    "en": "condenser",
+    "uk": "конденсатор",
+    "de": "Verflüssiger",
+    "be": "кандэнсатар",
+    "ru": "конденсатор"
+  },
+  {
+    "kategoria": "Części i materiały",
+    "pl": "parownik",
+    "en": "evaporator",
+    "uk": "випарник",
+    "de": "Verdampfer",
+    "be": "выпарнік",
+    "ru": "испаритель"
+  },
+  {
+    "kategoria": "Części i materiały",
+    "pl": "zawór rozprężny",
+    "en": "expansion valve",
+    "uk": "розширювальний клапан",
+    "de": "Expansionsventil",
+    "be": "расшыральны клапан",
+    "ru": "расширительный клапан"
+  },
+  {
+    "kategoria": "Części i materiały",
+    "pl": "zawór czterodrogowy",
+    "en": "four-way valve",
+    "uk": "чотириходовий клапан",
+    "de": "Vierwegeventil",
+    "be": "чатырохходавы клапан",
+    "ru": "четырёхходовой клапан"
+  },
+  {
+    "kategoria": "Części i materiały",
+    "pl": "zawór serwisowy",
+    "en": "service valve",
+    "uk": "сервісний клапан",
+    "de": "Serviceventil",
+    "be": "сэрвісны клапан",
+    "ru": "сервисный клапан"
+  },
+  {
+    "kategoria": "Części i materiały",
+    "pl": "filtr powietrza",
+    "en": "air filter",
+    "uk": "повітряний фільтр",
+    "de": "Luftfilter",
+    "be": "паветраны фільтр",
+    "ru": "воздушный фильтр"
+  },
+  {
+    "kategoria": "Części i materiały",
+    "pl": "filtr odwadniacz",
+    "en": "filter drier",
+    "uk": "фільтр-осушувач",
+    "de": "Filtertrockner",
+    "be": "фільтр-асушальнік",
+    "ru": "фильтр-осушитель"
+  },
+  {
+    "kategoria": "Części i materiały",
+    "pl": "wentylator",
+    "en": "fan",
+    "uk": "вентилятор",
+    "de": "Ventilator",
+    "be": "вентылятар",
+    "ru": "вентилятор"
+  },
+  {
+    "kategoria": "Części i materiały",
+    "pl": "rura miedziana",
+    "en": "copper pipe",
+    "uk": "мідна труба",
+    "de": "Kupferrohr",
+    "be": "медная труба",
+    "ru": "медная труба"
+  },
+  {
+    "kategoria": "Części i materiały",
+    "pl": "izolacja",
+    "en": "insulation",
+    "uk": "ізоляція",
+    "de": "Isolierung",
+    "be": "ізаляцыя",
+    "ru": "изоляция"
+  },
+  {
+    "kategoria": "Części i materiały",
+    "pl": "wspornik",
+    "en": "bracket",
+    "uk": "кронштейн",
+    "de": "Halterung",
+    "be": "кранштэйн",
+    "ru": "кронштейн"
+  },
+  {
+    "kategoria": "Części i materiały",
+    "pl": "odpływ skroplin",
+    "en": "condensate drain",
+    "uk": "відведення конденсату",
+    "de": "Kondensatablauf",
+    "be": "адвод кандэнсату",
+    "ru": "отвод конденсата"
+  },
+  {
+    "kategoria": "Części i materiały",
+    "pl": "pompka skroplin",
+    "en": "condensate pump",
+    "uk": "насос для конденсату",
+    "de": "Kondensatpumpe",
+    "be": "помпа для кандэнсату",
+    "ru": "насос для конденсата"
+  },
+  {
+    "kategoria": "Części i materiały",
+    "pl": "sterownik / pilot",
+    "en": "controller / remote control",
+    "uk": "контролер / пульт",
+    "de": "Regler / Fernbedienung",
+    "be": "кантролер / пульт",
+    "ru": "контроллер / пульт"
+  },
+  {
+    "kategoria": "Czynnik i szczelność",
+    "pl": "czynnik chłodniczy",
+    "en": "refrigerant",
+    "uk": "холодоагент",
+    "de": "Kältemittel",
+    "be": "холадагент",
+    "ru": "хладагент"
+  },
+  {
+    "kategoria": "Czynnik i szczelność",
+    "pl": "F-gaz (fluorowany gaz cieplarniany)",
+    "en": "F-gas (fluorinated greenhouse gas)",
+    "uk": "F-gaz (фторований парниковий газ)",
+    "de": "F-gaz (fluoriertes Treibhausgas)",
+    "be": "F-gaz (фтараваны парніковы газ)",
+    "ru": "F-gaz (фторированный парниковый газ)"
+  },
+  {
+    "kategoria": "Czynnik i szczelność",
+    "pl": "szczelność",
+    "en": "leak tightness",
+    "uk": "герметичність",
+    "de": "Dichtheit",
+    "be": "герметычнасць",
+    "ru": "герметичность"
+  },
+  {
+    "kategoria": "Czynnik i szczelność",
+    "pl": "kontrola szczelności",
+    "en": "leak check",
+    "uk": "перевірка герметичності",
+    "de": "Dichtheitsprüfung",
+    "be": "праверка герметычнасці",
+    "ru": "проверка герметичности"
+  },
+  {
+    "kategoria": "Czynnik i szczelność",
+    "pl": "nieszczelność / wyciek",
+    "en": "leak",
+    "uk": "витік",
+    "de": "Leckage",
+    "be": "уцечка",
+    "ru": "утечка"
+  },
+  {
+    "kategoria": "Czynnik i szczelność",
+    "pl": "wykrywacz nieszczelności",
+    "en": "leak detector",
+    "uk": "течошукач",
+    "de": "Lecksuchgerät",
+    "be": "цечашукальнік",
+    "ru": "течеискатель"
+  },
+  {
+    "kategoria": "Czynnik i szczelność",
+    "pl": "próba ciśnieniowa",
+    "en": "pressure test",
+    "uk": "випробування тиском",
+    "de": "Druckprüfung",
+    "be": "выпрабаванне ціскам",
+    "ru": "испытание давлением"
+  },
+  {
+    "kategoria": "Czynnik i szczelność",
+    "pl": "próżnia",
+    "en": "vacuum",
+    "uk": "вакуум",
+    "de": "Vakuum",
+    "be": "вакуум",
+    "ru": "вакуум"
+  },
+  {
+    "kategoria": "Czynnik i szczelność",
+    "pl": "osuszanie próżniowe",
+    "en": "evacuation",
+    "uk": "вакуумування",
+    "de": "Evakuierung",
+    "be": "вакуумаванне",
+    "ru": "вакуумирование"
+  },
+  {
+    "kategoria": "Czynnik i szczelność",
+    "pl": "napełnienie czynnikiem",
+    "en": "refrigerant charging",
+    "uk": "заправлення холодоагентом",
+    "de": "Kältemittelfüllung",
+    "be": "запраўка холадагентам",
+    "ru": "заправка хладагентом"
+  },
+  {
+    "kategoria": "Czynnik i szczelność",
+    "pl": "ilość czynnika",
+    "en": "refrigerant charge",
+    "uk": "кількість холодоагенту",
+    "de": "Füllmenge",
+    "be": "колькасць холадагенту",
+    "ru": "количество хладагента"
+  },
+  {
+    "kategoria": "Czynnik i szczelność",
+    "pl": "dopełnienie czynnika",
+    "en": "refrigerant top-up",
+    "uk": "дозаправлення холодоагентом",
+    "de": "Nachfüllung von Kältemittel",
+    "be": "дазапраўка холадагентам",
+    "ru": "дозаправка хладагентом"
+  },
+  {
+    "kategoria": "Czynnik i szczelność",
+    "pl": "odzysk czynnika",
+    "en": "refrigerant recovery",
+    "uk": "збирання холодоагенту",
+    "de": "Rückgewinnung des Kältemittels",
+    "be": "збор холадагенту",
+    "ru": "сбор хладагента"
+  },
+  {
+    "kategoria": "Czynnik i szczelność",
+    "pl": "tony CO₂e (ekwiwalent CO₂)",
+    "en": "tonnes of CO₂e (CO₂ equivalent)",
+    "uk": "тонни CO₂e (еквівалент CO₂)",
+    "de": "Tonnen CO₂e (CO₂-Äquivalent)",
+    "be": "тоны CO₂e (эквівалент CO₂)",
+    "ru": "тонны CO₂e (эквивалент CO₂)"
+  },
+  {
+    "kategoria": "Czynnik i szczelność",
+    "pl": "GWP (współczynnik ocieplenia globalnego)",
+    "en": "GWP (global warming potential)",
+    "uk": "GWP (потенціал глобального потепління)",
+    "de": "GWP (Treibhauspotenzial)",
+    "be": "GWP (патэнцыял глабальнага пацяплення)",
+    "ru": "GWP (потенциал глобального потепления)"
+  },
+  {
+    "kategoria": "Czynnik i szczelność",
+    "pl": "układ chłodniczy",
+    "en": "refrigeration circuit",
+    "uk": "холодильний контур",
+    "de": "Kältekreislauf",
+    "be": "халадзільны контур",
+    "ru": "холодильный контур"
+  },
+  {
+    "kategoria": "Prace",
+    "pl": "montaż",
+    "en": "installation",
+    "uk": "монтаж",
+    "de": "Montage",
+    "be": "мантаж",
+    "ru": "монтаж"
+  },
+  {
+    "kategoria": "Prace",
+    "pl": "demontaż",
+    "en": "removal",
+    "uk": "демонтаж",
+    "de": "Demontage",
+    "be": "дэмантаж",
+    "ru": "демонтаж"
+  },
+  {
+    "kategoria": "Prace",
+    "pl": "instalacja",
+    "en": "installation (pipework and wiring)",
+    "uk": "підключення / інсталяція",
+    "de": "Installation",
+    "be": "падключэнне / інсталяцыя",
+    "ru": "подключение / инсталляция"
+  },
+  {
+    "kategoria": "Prace",
+    "pl": "uruchomienie",
+    "en": "commissioning",
+    "uk": "введення в експлуатацію",
+    "de": "Inbetriebnahme",
+    "be": "увод у эксплуатацыю",
+    "ru": "ввод в эксплуатацию"
+  },
+  {
+    "kategoria": "Prace",
+    "pl": "przegląd",
+    "en": "inspection / maintenance visit",
+    "uk": "технічний огляд",
+    "de": "Wartung",
+    "be": "тэхнічны агляд",
+    "ru": "технический осмотр"
+  },
+  {
+    "kategoria": "Prace",
+    "pl": "przegląd gwarancyjny",
+    "en": "warranty inspection",
+    "uk": "гарантійний огляд",
+    "de": "Garantiewartung",
+    "be": "гарантыйны агляд",
+    "ru": "гарантийный осмотр"
+  },
+  {
+    "kategoria": "Prace",
+    "pl": "konserwacja",
+    "en": "maintenance",
+    "uk": "технічне обслуговування",
+    "de": "Instandhaltung",
+    "be": "тэхнічнае абслугоўванне",
+    "ru": "техническое обслуживание"
+  },
+  {
+    "kategoria": "Prace",
+    "pl": "naprawa",
+    "en": "repair",
+    "uk": "ремонт",
+    "de": "Reparatur",
+    "be": "рамонт",
+    "ru": "ремонт"
+  },
+  {
+    "kategoria": "Prace",
+    "pl": "awaria / usterka",
+    "en": "fault",
+    "uk": "несправність",
+    "de": "Störung",
+    "be": "няспраўнасць",
+    "ru": "неисправность"
+  },
+  {
+    "kategoria": "Prace",
+    "pl": "czyszczenie / odgrzybianie",
+    "en": "cleaning / disinfection",
+    "uk": "чищення / дезінфекція",
+    "de": "Reinigung / Desinfektion",
+    "be": "чыстка / дэзінфекцыя",
+    "ru": "чистка / дезинфекция"
+  },
+  {
+    "kategoria": "Prace",
+    "pl": "lista czynności",
+    "en": "checklist",
+    "uk": "список робіт",
+    "de": "Checkliste",
+    "be": "спіс работ",
+    "ru": "список работ"
+  },
+  {
+    "kategoria": "Prace",
+    "pl": "zakres prac",
+    "en": "scope of work",
+    "uk": "обсяг робіт",
+    "de": "Arbeitsumfang",
+    "be": "аб’ём работ",
+    "ru": "объём работ"
+  },
+  {
+    "kategoria": "Dokumenty i dane",
+    "pl": "protokół",
+    "en": "service report",
+    "uk": "протокол",
+    "de": "Protokoll",
+    "be": "пратакол",
+    "ru": "протокол"
+  },
+  {
+    "kategoria": "Dokumenty i dane",
+    "pl": "protokół montażu i uruchomienia",
+    "en": "installation and commissioning report",
+    "uk": "протокол монтажу та введення в експлуатацію",
+    "de": "Montage- und Inbetriebnahmeprotokoll",
+    "be": "пратакол мантажу і ўводу ў эксплуатацыю",
+    "ru": "протокол монтажа и ввода в эксплуатацию"
+  },
+  {
+    "kategoria": "Dokumenty i dane",
+    "pl": "kartoteka",
+    "en": "client records",
+    "uk": "картотека",
+    "de": "Kartei",
+    "be": "картатэка",
+    "ru": "картотека"
+  },
+  {
+    "kategoria": "Dokumenty i dane",
+    "pl": "karta urządzenia",
+    "en": "device card",
+    "uk": "картка пристрою",
+    "de": "Gerätekarte",
+    "be": "картка прылады",
+    "ru": "карта устройства"
+  },
+  {
+    "kategoria": "Dokumenty i dane",
+    "pl": "numer seryjny",
+    "en": "serial number",
+    "uk": "серійний номер",
+    "de": "Seriennummer",
+    "be": "серыйны нумар",
+    "ru": "серийный номер"
+  },
+  {
+    "kategoria": "Dokumenty i dane",
+    "pl": "tabliczka znamionowa",
+    "en": "rating plate",
+    "uk": "заводська табличка",
+    "de": "Typenschild",
+    "be": "завадская таблічка",
+    "ru": "заводская табличка"
+  },
+  {
+    "kategoria": "Dokumenty i dane",
+    "pl": "naklejka QR",
+    "en": "QR sticker",
+    "uk": "QR-наліпка",
+    "de": "QR-Aufkleber",
+    "be": "QR-налепка",
+    "ru": "QR-наклейка"
+  },
+  {
+    "kategoria": "Dokumenty i dane",
+    "pl": "gwarancja",
+    "en": "warranty",
+    "uk": "гарантія",
+    "de": "Garantie",
+    "be": "гарантыя",
+    "ru": "гарантия"
+  },
+  {
+    "kategoria": "Dokumenty i dane",
+    "pl": "termin zaległy",
+    "en": "overdue date",
+    "uk": "прострочений термін",
+    "de": "überfälliger Termin",
+    "be": "пратэрмінаваны тэрмін",
+    "ru": "просроченный срок"
+  },
+  {
+    "kategoria": "Dokumenty i dane",
+    "pl": "klient",
+    "en": "client",
+    "uk": "клієнт",
+    "de": "Kunde",
+    "be": "кліент",
+    "ru": "клиент"
+  },
+  {
+    "kategoria": "Dokumenty i dane",
+    "pl": "zlecenie",
+    "en": "job",
+    "uk": "замовлення",
+    "de": "Auftrag",
+    "be": "заказ",
+    "ru": "заказ"
+  },
+  {
+    "kategoria": "Dokumenty i dane",
+    "pl": "magazyn",
+    "en": "stock",
+    "uk": "склад",
+    "de": "Lager",
+    "be": "склад",
+    "ru": "склад"
+  },
+  {
+    "kategoria": "Ludzie i urzędy",
+    "pl": "instalator / monter",
+    "en": "installer",
+    "uk": "монтажник",
+    "de": "Installateur / Monteur",
+    "be": "мантажнік",
+    "ru": "монтажник"
+  },
+  {
+    "kategoria": "Ludzie i urzędy",
+    "pl": "technik serwisu",
+    "en": "service technician",
+    "uk": "сервісний технік",
+    "de": "Servicetechniker",
+    "be": "сэрвісны тэхнік",
+    "ru": "сервисный техник"
+  },
+  {
+    "kategoria": "Ludzie i urzędy",
+    "pl": "operator urządzenia",
+    "en": "equipment operator",
+    "uk": "оператор обладнання",
+    "de": "Betreiber der Anlage",
+    "be": "аператар абсталявання",
+    "ru": "оператор оборудования"
+  },
+  {
+    "kategoria": "Ludzie i urzędy",
+    "pl": "certyfikat F-gaz",
+    "en": "F-gas certificate",
+    "uk": "сертифікат F-gaz",
+    "de": "F-gaz-Zertifikat",
+    "be": "сертыфікат F-gaz",
+    "ru": "сертификат F-gaz"
+  },
+  {
+    "kategoria": "Ludzie i urzędy",
+    "pl": "UDT (Urząd Dozoru Technicznego)",
+    "en": "UDT (Polish Office of Technical Inspection)",
+    "uk": "UDT (польське Управління технічного нагляду)",
+    "de": "UDT (polnisches Amt für technische Überwachung)",
+    "be": "UDT (польскае Упраўленне тэхнічнага нагляду)",
+    "ru": "UDT (польское Управление технического надзора)"
+  },
+  {
+    "kategoria": "Ludzie i urzędy",
+    "pl": "CRO (Centralny Rejestr Operatorów)",
+    "en": "CRO (Polish central register of equipment operators)",
+    "uk": "CRO (польський центральний реєстр операторів обладнання)",
+    "de": "CRO (polnisches Zentralregister der Anlagenbetreiber)",
+    "be": "CRO (польскі цэнтральны рэестр аператараў абсталявання)",
+    "ru": "CRO (польский центральный реестр операторов оборудования)"
+  },
+  {
+    "kategoria": "Parametry",
+    "pl": "moc chłodnicza",
+    "en": "cooling capacity",
+    "uk": "холодопродуктивність",
+    "de": "Kühlleistung",
+    "be": "халадапрадукцыйнасць",
+    "ru": "холодопроизводительность"
+  },
+  {
+    "kategoria": "Parametry",
+    "pl": "moc grzewcza",
+    "en": "heating capacity",
+    "uk": "теплопродуктивність",
+    "de": "Heizleistung",
+    "be": "цеплапрадукцыйнасць",
+    "ru": "теплопроизводительность"
+  },
+  {
+    "kategoria": "Parametry",
+    "pl": "ciśnienie",
+    "en": "pressure",
+    "uk": "тиск",
+    "de": "Druck",
+    "be": "ціск",
+    "ru": "давление"
+  },
+  {
+    "kategoria": "Parametry",
+    "pl": "temperatura nawiewu",
+    "en": "supply air temperature",
+    "uk": "температура припливного повітря",
+    "de": "Zulufttemperatur",
+    "be": "тэмпература прытокавага паветра",
+    "ru": "температура приточного воздуха"
+  },
+  {
+    "kategoria": "Parametry",
+    "pl": "przegrzanie",
+    "en": "superheat",
+    "uk": "перегрів",
+    "de": "Überhitzung",
+    "be": "перагрэў",
+    "ru": "перегрев"
+  },
+  {
+    "kategoria": "Parametry",
+    "pl": "dochłodzenie",
+    "en": "subcooling",
+    "uk": "переохолодження",
+    "de": "Unterkühlung",
+    "be": "пераахаладжэнне",
+    "ru": "переохлаждение"
+  },
+  {
+    "kategoria": "Parametry",
+    "pl": "pobór prądu",
+    "en": "current draw",
+    "uk": "споживання струму",
+    "de": "Stromaufnahme",
+    "be": "спажыванне току",
+    "ru": "потребляемый ток"
+  }
+]

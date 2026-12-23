@@ -1,0 +1,33 @@
+/* Lista wyboru języka w nagłówku */
+.jezyki{position:relative;font-size:15px}
+.jezyki summary{display:flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid #C4CDD8;border-radius:10px;color:#0F1B2D;font-weight:600;white-space:nowrap;cursor:pointer;list-style:none}
+.jezyki summary::-webkit-details-marker{display:none}
+.jezyki summary::after{content:"";width:7px;height:7px;margin-top:-4px;border:solid #44536A;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.jezyki[open] summary::after{margin-top:4px;transform:rotate(225deg)}
+.jezyki summary:focus-visible{outline:3px solid #2E7DD7;outline-offset:3px}
+.jezyki ul{position:absolute;right:0;top:calc(100% + 6px);z-index:10;min-width:170px;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid #E3E8EF;border-radius:12px;box-shadow:0 12px 32px rgba(15,27,45,.16)}
+.jezyki li a{display:block;padding:11px 12px;border-radius:8px;color:#0F1B2D;text-decoration:none;white-space:nowrap}
+.jezyki li a:hover{background:#F5F7FA;color:#0F1B2D}
+.jezyki li a[aria-current]{font-weight:700;background:#FFF4EA}
+.jezyk-podpowiedz{max-width:1200px;margin:0 auto;padding:0 24px 12px;text-align:right;font-size:14px;font-weight:600}
+@media (max-width:700px){.jezyk-podpowiedz{padding:0 18px 12px}}
+/* Telefon: lista zawsze przy prawej krawędzi ekranu, także gdy menu łamie się do drugiej linii */
+@media (max-width:700px){
+ header>div{position:relative}
+ .jezyki{position:static}
+ .jezyki ul{right:18px;top:calc(100% - 10px)}
+}
+/* Najmniejsze telefony: długie niemieckie słowa w nagłówkach */
+@media (max-width:359px){:lang(de) h1{font-size:33px!important}}
+@media (max-width:359px){header nav{gap:10px!important;font-size:14px!important}.jezyki{font-size:14px}.jezyki summary{padding:9px 10px}}
+/* Mały podpis pod polskim zrzutem ekranu na stronach w innych językach */
+.ekran-pl{display:block;font-size:13px;line-height:1.4;text-align:center;color:#5B6676}
+div[style^="opacity"]>.ekran-pl,div[style=""]>.ekran-pl{margin-top:14px}
+div[style^="flex: 0 1 320px"]:has(>.ekran-pl){flex-wrap:wrap}
+div[style^="flex: 0 1 320px"]>.ekran-pl{flex:0 0 100%;margin-top:14px}
+/* Najmniejsze telefony (320 px): nic nie wychodzi poza ekran */
+@media (max-width:359px){
+ body{overflow-wrap:break-word}
+ div[style^="flex: 0 1 320px"]{min-width:0}
+ .tester>div{max-width:100%}
+}

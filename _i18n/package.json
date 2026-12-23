@@ -1,0 +1,12 @@
+{
+  "name": "vako24-i18n",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "buduj": "node buduj.mjs",
+    "podglad": "node buduj.mjs --podglad",
+    "arkusze": "node arkusze.mjs",
+    "wczytaj": "node wczytaj.mjs"
+  },
+  "dependencies": { "exceljs": "4.4.0" }
+}

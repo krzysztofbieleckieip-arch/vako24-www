@@ -1,0 +1,8 @@
+{
+  "pl": { "nazwa": "Polski", "czytaj": "Czytaj po polsku", "opublikowany": "tak" },
+  "en": { "nazwa": "English", "czytaj": "Read in English", "opublikowany": "tak" },
+  "uk": { "nazwa": "Українська", "czytaj": "Читати українською", "opublikowany": "nie" },
+  "de": { "nazwa": "Deutsch", "czytaj": "Auf Deutsch lesen", "opublikowany": "nie" },
+  "be": { "nazwa": "Беларуская", "czytaj": "Чытаць па-беларуску", "opublikowany": "nie" },
+  "ru": { "nazwa": "Русский", "czytaj": "Читать на русском", "opublikowany": "nie" }
+}
