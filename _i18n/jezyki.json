@@ -4,5 +4,6 @@
   "uk": { "nazwa": "Українська", "czytaj": "Читати українською", "opublikowany": "nie" },
   "de": { "nazwa": "Deutsch", "czytaj": "Auf Deutsch lesen", "opublikowany": "nie" },
   "be": { "nazwa": "Беларуская", "czytaj": "Чытаць па-беларуску", "opublikowany": "nie" },
-  "ru": { "nazwa": "Русский", "czytaj": "Читать на русском", "opublikowany": "nie" }
+  "ru": { "nazwa": "Русский", "czytaj": "Читать на русском", "opublikowany": "nie" },
+  "ko": { "nazwa": "한국어", "czytaj": "한국어로 읽기", "opublikowany": "nie" }
 }

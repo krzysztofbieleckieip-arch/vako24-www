@@ -11,6 +11,7 @@ const J = jezyki();
 const NOWE = Object.keys(J).filter(k => k !== 'pl' && k !== 'en');
 const WLACZONE = Object.keys(J).filter(k => PODGLAD || J[k].opublikowany === 'tak');
 const CYRYLICA = ['uk', 'be', 'ru'];
+const cyrNaLiscie = WLACZONE.some(j => CYRYLICA.includes(j));
 const OUT = PODGLAD ? path.join(ROOT, '_podglad') : ROOT;
 
 const czytaj = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
@@ -30,9 +31,21 @@ function lista(html, akt, adresy, opis) {
   return html.replace(wzor, nowa);
 }
 
-function naglowek(html, { hreflang, cyr }) {
-  html = html.replace(/\n<link rel="stylesheet" href="\/(jezyki\/jezyki|fonts\/fonts-cyr)\.css">/g, '').replace(/\n<script src="\/jezyki\/jezyki\.js" defer><\/script>/g, '');
+// Koreańska czcionka: tylko znaki użyte na stronie, żeby plik był mały. Ładuje ją tylko /ko/.
+async function czcionkaKo() {
+  const { default: przytnij } = await import('subset-font');
+  const zrodlo = fs.readFileSync(new URL('./node_modules/pretendard/dist/public/variable/PretendardVariable.ttf', import.meta.url));
+  const znaki = [...new Set(Object.values(czytajJson('teksty/ko.json')).join('') + J.ko.nazwa + J.ko.czytaj)].filter(z => /\p{Script=Hangul}/u.test(z)).sort().join('');
+  const f = path.join(OUT, 'fonts/pretendard-ko.woff2');
+  const nowa = await przytnij(zrodlo, znaki, { targetFormat: 'woff2', variationAxes: { wght: { min: 400, max: 700 } } });
+  fs.writeFileSync(f, nowa);
+  console.log(`Czcionka koreańska: ${[...znaki].length} znaków, ${Math.round(nowa.length / 1024)} kB`);
+}
+
+function naglowek(html, { hreflang, cyr, ko }) {
+  html = html.replace(/\n<link rel="stylesheet" href="\/(jezyki\/jezyki|fonts\/fonts-(?:cyr|ko))\.css">/g, '').replace(/\n<script src="\/jezyki\/jezyki\.js" defer><\/script>/g, '');
   html = html.replace(/<link rel="stylesheet" href="[^"]*fonts\/fonts\.css">/, m => m + (cyr ? '\n<link rel="stylesheet" href="/fonts/fonts-cyr.css">' : '')
+    + (ko ? '\n<link rel="stylesheet" href="/fonts/fonts-ko.css">' : '')
     + '\n<link rel="stylesheet" href="/jezyki/jezyki.css">\n<script src="/jezyki/jezyki.js" defer></script>');
   if (hreflang) {
     const l = [...WLACZONE.map(j => [j, hreflang(j)]), ['x-default', hreflang('pl')]]
@@ -73,7 +86,8 @@ function przetlumacz(plik, j) {
   }
   h = zrzuty(h, j, t('Ekrany z polskiej wersji aplikacji'));
   if (CYRYLICA.includes(j)) h = h.replace(/'Space Grotesk',/g, "'Space Grotesk','Vako24 Naglowki Cyr',");
-  h = naglowek(h, { hreflang: k => adresW(k, plik), cyr: true });
+  if (j === 'ko') h = h.replace(/'Space Grotesk',/g, "'Space Grotesk','Vako24 Ko',").replace(/font-family:Inter,/g, "font-family:Inter,'Vako24 Ko',");
+  h = naglowek(h, { hreflang: k => adresW(k, plik), cyr: j !== 'ko' || cyrNaLiscie, ko: j === 'ko' });
   return lista(h, j, k => adresW(k, plik), t('Wybór języka'));
 }
 
@@ -82,7 +96,6 @@ if (PODGLAD) {
   for (const f of fs.readdirSync(ROOT)) if (!/^[._]/.test(f) && !NOWE.includes(f)) fs.cpSync(path.join(ROOT, f), path.join(OUT, f), { recursive: true });
 }
 
-const cyrNaLiscie = WLACZONE.some(j => CYRYLICA.includes(j));
 const OPIS = { pl: 'Wybór języka', en: 'Choose language' };
 for (const j of ['pl', 'en']) {
   for (const [p] of STRONY) {
@@ -101,6 +114,8 @@ for (const j of NOWE) {
   if (WLACZONE.includes(j)) for (const [p] of STRONY) zapisz(`${j}/${p}`, przetlumacz(p, j));
   else fs.rmSync(path.join(OUT, j), { recursive: true, force: true });
 }
+
+if (WLACZONE.includes('ko')) await czcionkaKo();
 
 const mapa = WLACZONE.flatMap(j => [
   ...STRONY.filter(([p]) => p !== '404.html').map(([p]) => adresW(j, p)),

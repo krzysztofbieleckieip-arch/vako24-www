@@ -9,6 +9,8 @@ Raz na komputerze: `npm install` w folderze `_i18n`.
 
 Włączenie języka: w `jezyki.json` zmień `"opublikowany"` na `"tak"`, potem `node buduj.mjs`, commit i push.
 
+Czcionkę koreańską (`fonts/pretendard-ko.woff2`) przycina `buduj.mjs` do znaków z `teksty/ko.json`. Ładuje ją tylko `/ko/`.
+
 Zrzuty ekranu w innym języku: wrzuć plik do `img/<język>/` pod tą samą nazwą co polski (np. `img/en/kalendarz.jpg`), potem `node buduj.mjs`.
 Strona pokaże go i ukryje podpis „Ekrany z polskiej wersji aplikacji”. Bez pliku zostaje polski zrzut z podpisem.
 

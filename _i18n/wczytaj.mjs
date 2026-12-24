@@ -7,7 +7,7 @@ import { I18N, jezyki, teksty, czytajJson, zapiszJson } from './lib.mjs';
 import { zrobArkusz } from './arkusze.mjs';
 
 const [j, plik] = process.argv.slice(2);
-if (!jezyki()[j] || j === 'pl' || j === 'en') { console.error('Podaj język: uk, de, be albo ru'); process.exit(1); }
+if (!jezyki()[j] || j === 'pl' || j === 'en') { console.error(`Podaj język: ${Object.keys(jezyki()).slice(2).join(', ')}`); process.exit(1); }
 const zrodlo = path.resolve(plik || path.join(I18N, 'do-sprawdzenia', `${j}.xlsx`));
 const wb = new ExcelJS.Workbook();
 await wb.xlsx.readFile(zrodlo);

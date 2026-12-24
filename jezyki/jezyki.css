@@ -31,3 +31,5 @@ div[style^="flex: 0 1 320px"]>.ekran-pl{flex:0 0 100%;margin-top:14px}
  div[style^="flex: 0 1 320px"]{min-width:0}
  .tester>div{max-width:100%}
 }
+/* Koreański: wiersze łamią się między słowami, a nie w środku słowa */
+html:lang(ko) body{word-break:keep-all;overflow-wrap:break-word}

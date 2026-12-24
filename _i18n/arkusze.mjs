@@ -1,4 +1,4 @@
-// node arkusze.mjs [uk de be ru]  – tworzy pliki do sprawdzenia: do-sprawdzenia/<język>.xlsx
+// node arkusze.mjs [uk de be ru ko]  – tworzy pliki do sprawdzenia: do-sprawdzenia/<język>.xlsx
 import fs from 'node:fs';
 import path from 'node:path';
 import ExcelJS from 'exceljs';
@@ -12,7 +12,10 @@ const INSTR = {
   de: ['SO WIRD GEPRÜFT', 'Bitte nur in die gelben Spalten „Poprawka“ (Korrektur) und „Uwagi“ (Anmerkungen) schreiben.', 'Übersetzung gut? Feld leer lassen.', 'In „Poprawka“ den ganzen korrigierten Text eintragen.', 'Namen nicht übersetzen: Vako24, UDT, F-gaz, CRO.', 'Unten gibt es ein zweites Blatt: Słownik (Glossar). Bitte keine Personennamen eintragen.'],
   be: ['ЯК ПРАВЯРАЦЬ', 'Пішыце толькі ў жоўтых калонках «Poprawka» (выпраўленне) і «Uwagi» (заўвагі).', 'Пераклад добры? Пакіньце пустым.', 'У «Poprawka» упішыце ўвесь выпраўлены тэкст.', 'Не перакладайце назвы: Vako24, UDT, F-gaz, CRO.', 'Унізе ёсць другі аркуш: Słownik (слоўнік). Не ўпісвайце імёнаў і прозвішчаў.'],
   ru: ['КАК ПРОВЕРЯТЬ', 'Пишите только в жёлтых колонках «Poprawka» (исправление) и «Uwagi» (примечания).', 'Перевод хороший? Оставьте пустым.', 'В «Poprawka» впишите весь исправленный текст.', 'Не переводите названия: Vako24, UDT, F-gaz, CRO.', 'Внизу есть второй лист: Słownik (словарь). Не вписывайте имён и фамилий.'],
+  ko: ['검토 방법', '노란색 열 „Poprawka”(수정)와 „Uwagi”(메모)에만 입력하세요.', '번역이 좋으면 비워 두세요.', '„Poprawka”에는 수정한 문장 전체를 입력하세요.', '다음 이름은 번역하지 마세요: Vako24, UDT, F-gaz, CRO.', '아래에 두 번째 시트 Słownik(용어집)이 있습니다. 사람 이름은 입력하지 마세요.'],
 };
+// Znaki koreańskie są dwa razy szersze.
+const dlugosc = t => String(t).replace(/\p{Script=Hangul}/gu, 'xx').length;
 const ramka = { style: 'thin', color: { argb: 'FFD5DCE5' } };
 const kolor = argb => ({ type: 'pattern', pattern: 'solid', fgColor: { argb } });
 
@@ -33,7 +36,7 @@ async function arkusz(wb, nazwa, jez, wiersze, stare) {
   for (const w of wiersze) {
     const r = ws.addRow([...w, ...(stare.get(w[2]) || [null, null])]);
     stare.delete(w[2]);
-    const linie = Math.max(...w.map((t, i) => Math.ceil(String(t).length * 1.15 / SZER[i])));
+    const linie = Math.max(...w.map((t, i) => Math.ceil(dlugosc(t) * 1.15 / SZER[i])));
     r.height = Math.max(20, linie * 15 + 5);
     for (let i = 1; i <= 6; i++) {
       const c = r.getCell(i);
